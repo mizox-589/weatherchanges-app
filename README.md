@@ -1,70 +1,89 @@
-# Getting Started with Create React App
+﻿# WeatherChanges — Real-Time Weather & Forecast Web App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A responsive React.js weather application that displays current conditions, hourly forecasts, and multi-day weather predictions using the OpenWeatherMap API and browser geolocation.
 
-## Available Scripts
+## Problem Statement
 
-In the project directory, you can run:
+Users need a fast, clean interface to check local weather conditions automatically as well as search forecasts for any city worldwide, with clear visual highlights and light/dark theme support.
 
-### `npm start`
+## Key Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Automatic Geolocation:** Detects the user's current position on startup via the Browser Geolocation API to load local weather and forecasts.
+- **City Search:** Search real-time weather and multi-day forecasts for any city worldwide.
+- **Today & Weekly Views:** Switch between today's hourly forecast (`WeatherOfToday`) and multi-day forecast (`WeatherOfWeek`).
+- **Weather Highlights:** Displays max/min temperature, humidity, wind speed, pressure, and sunrise/sunset times.
+- **Light & Dark Mode:** Built-in theme toggle for comfortable viewing.
+- **PWA Support:** Includes a web app manifest (`public/manifest.json`) and service worker registration (`src/serviceWorkerRegistration.js`).
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech Stack
 
-### `npm test`
+- **Frontend:** React 18, Create React App (`react-scripts` 5)
+- **Styling & Icons:** Bootstrap 5, FontAwesome (`@fortawesome/react-fontawesome`), custom CSS
+- **API:** OpenWeatherMap REST API (`/data/2.5/weather` and `/data/2.5/forecast`)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Project Structure
 
-### `npm run build`
+```text
+weatherchanges/
+├── public/
+│   ├── index.html
+│   ├── manifest.json
+│   ├── sw.js
+│   └── ... (weather/theme assets)
+├── src/
+│   ├── App.js                       # Root state, geolocation, OpenWeatherMap API calls
+│   ├── SideBar.js                   # Current weather summary & city search
+│   ├── MainContent.js               # Today/Week tabs, theme switch & highlights
+│   ├── WeatherOfToday.js            # Hourly forecast cards
+│   ├── WeatherOfWeek.js             # Multi-day forecast cards
+│   ├── DateJours.js                 # Date & day formatting component
+│   ├── serviceWorkerRegistration.js # PWA service worker registration
+│   └── index.js
+├── .env.example
+├── .gitignore
+└── package.json
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Getting Started
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Prerequisites
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- [Node.js](https://nodejs.org/) v16+
+- An [OpenWeatherMap](https://openweathermap.org/api) API key (free tier supported)
 
-### `npm run eject`
+### Installation & Setup
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/mizox-589/weatherchanges-app.git
+   cd weatherchanges-app
+   ```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+3. **Configure environment variables:**
+   ```bash
+   cp .env.example .env
+   ```
+   Add your OpenWeatherMap API key in `.env`:
+   ```env
+   REACT_APP_OPENWEATHER_API_KEY=your_openweathermap_api_key_here
+   ```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+4. **Start the development server:**
+   ```bash
+   npm start
+   ```
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Learn More
+## Contributors
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- **Siham** — Initial Create React App setup (`b8a0580`)
+- **Hamza (`mizox-589`)** — Weather components, OpenWeatherMap integration, documentation, and environment security configuration
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## License
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Academic / personal portfolio project.
